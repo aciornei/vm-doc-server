@@ -1,0 +1,29 @@
+[sssd]
+config_file_version = 2
+services = nss, pam, ssh
+domains = sts.nest
+
+[domain/sts.nest]
+id_provider = ad
+auth_provider = ad
+chpass_provider = ad
+access_provider = ad
+
+ad_domain = sts.nest
+krb5_realm = STS.NEST
+
+ad_server = dc1.sts.nest, dc2.sts.nest
+
+ldap_id_mapping = True
+cache_credentials = False
+enumerate = False
+
+use_fully_qualified_names = False
+fallback_homedir = /home/%u
+default_shell = /bin/bash
+
+ad_access_filter = (memberOf=CN=LinuxAdmin,CN=Users,DC=sts,DC=nest)
+
+ad_gpo_access_control = enforcing
+
+ad_maximum_machine_account_password_age = 30
