@@ -1,0 +1,46 @@
+[sssd]
+config_file_version = 2
+services = nss, pam, ssh
+domains = sts.nest
+
+[domain/sts.nest]
+
+# Active Directory
+id_provider = ad
+auth_provider = ad
+chpass_provider = ad
+access_provider = ad
+
+ad_domain = sts.nest
+krb5_realm = STS.NEST
+ad_server = dc1.sts.nest, dc2.sts.nest
+
+# Control acces
+ad_access_filter = DOM:sts.nest:(memberOf:1.2.840.113556.1.4.1941:=CN=LinuxAdmin,CN=Users,DC=sts,DC=nest)
+ad_gpo_access_control = enforcing
+
+# Comunicare cu AD
+ad_enable_gc = False
+ldap_referrals = False
+dyndns_update = False
+
+# Rotatie parola computer
+ad_maximum_machine_account_password_age = 30
+
+# Identitate utilizatori
+ldap_id_mapping = True
+use_fully_qualified_names = False
+fallback_homedir = /home/%u
+default_shell = /bin/bash
+enumerate = False
+
+# Securitate
+cache_credentials = False
+krb5_store_password_if_offline = False
+
+# Sudo administrat local
+sudo_provider = none
+
+[nss]
+filter_users = nobody,root,mdaops,rabbitmq,postfix,apache,redis,nagios,tcpdump
+filter_groups = nobody,root,mdaops,rabbitmq,postfix,apache,redis,nagios,tcpdump
