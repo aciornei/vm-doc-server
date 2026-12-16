@@ -1,0 +1,21 @@
+sudo -u www-data php8.1 \
+  -d memory_limit=1024M \
+  -d max_execution_time=0 \
+  -d opcache.enable_cli=0 \
+  vendor/bin/robo upgrade:suite \
+  /tmp/SuiteCRM-Upgrade-7.12.x-to-7.14.8.zip \
+  /tmp/upgrade-7.14.8.log \
+  /var/www/crm-productie \
+  admin
+
+tail -n 50 /tmp/upgrade-7.14.8.log
+
+tail -n 50 upgradeWizard.log
+
+cat suitecrm_version.php
+
+
+sudo -u www-data php8.1 \
+  -d 'error_reporting=E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED' \
+  vendor/bin/robo upgrade:suite --help
+echo $?
